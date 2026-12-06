@@ -5,25 +5,51 @@ extends RefCounted
 
 static func paint(c: CanvasItem, type: String, r: float) -> void:
     match type:
-        "skeleton":
+        "skeleton", "minion":
             _skeleton(c, r)
+        "horde":
+            _skeleton(c, r, Vector2(0, -r * 0.7))
+            _skeleton(c, r, Vector2(-r * 1.0, r * 0.6))
+            _skeleton(c, r, Vector2(r * 1.0, r * 0.6))
         "bat":
             _bat(c, r)
         "slime":
             _slime(c, r)
+        "necromancer":
+            _necromancer(c, r)
 
 
-static func _skeleton(c: CanvasItem, r: float) -> void:
+static func _necromancer(c: CanvasItem, r: float) -> void:
+    var robe := Color(0.38, 0.2, 0.52)
+    var edge := Color(0.16, 0.07, 0.24)
+    # staff with a glowing green orb
+    c.draw_line(Vector2(r * 0.85, -r * 0.9), Vector2(r * 0.85, r * 1.0), Color(0.45, 0.3, 0.15), 2.0)
+    c.draw_circle(Vector2(r * 0.85, -r * 1.0), r * 0.28, Color(0.45, 1.0, 0.5))
+    # hooded robe
+    var body := PackedVector2Array([
+        Vector2(0, -r * 1.05), Vector2(r * 0.7, -r * 0.2), Vector2(r * 0.8, r * 0.95),
+        Vector2(-r * 0.8, r * 0.95), Vector2(-r * 0.7, -r * 0.2)])
+    c.draw_colored_polygon(body, robe)
+    var outline := body.duplicate()
+    outline.append(body[0])
+    c.draw_polyline(outline, edge, 1.5)
+    # dark face with green eyes
+    c.draw_circle(Vector2(0, -r * 0.25), r * 0.38, Color(0.06, 0.04, 0.08))
+    c.draw_circle(Vector2(-r * 0.15, -r * 0.28), r * 0.09, Color(0.5, 1.0, 0.55))
+    c.draw_circle(Vector2(r * 0.15, -r * 0.28), r * 0.09, Color(0.5, 1.0, 0.55))
+
+
+static func _skeleton(c: CanvasItem, r: float, o: Vector2 = Vector2.ZERO) -> void:
     var bone := Color(0.95, 0.95, 0.9)
     var dark := Color(0.08, 0.08, 0.1)
-    c.draw_circle(Vector2.ZERO, r, bone)
-    c.draw_arc(Vector2.ZERO, r, 0.0, TAU, 24, Color(0, 0, 0, 0.6), 2.0)
-    c.draw_circle(Vector2(-r * 0.36, -r * 0.1), r * 0.24, dark)
-    c.draw_circle(Vector2(r * 0.36, -r * 0.1), r * 0.24, dark)
-    c.draw_circle(Vector2(0, r * 0.2), r * 0.1, dark)
-    c.draw_line(Vector2(-r * 0.42, r * 0.5), Vector2(r * 0.42, r * 0.5), dark, 1.5)
+    c.draw_circle(o, r, bone)
+    c.draw_arc(o, r, 0.0, TAU, 24, Color(0, 0, 0, 0.6), 2.0)
+    c.draw_circle(o + Vector2(-r * 0.36, -r * 0.1), r * 0.24, dark)
+    c.draw_circle(o + Vector2(r * 0.36, -r * 0.1), r * 0.24, dark)
+    c.draw_circle(o + Vector2(0, r * 0.2), r * 0.1, dark)
+    c.draw_line(o + Vector2(-r * 0.42, r * 0.5), o + Vector2(r * 0.42, r * 0.5), dark, 1.5)
     for i in range(-1, 2):
-        c.draw_line(Vector2(i * r * 0.22, r * 0.4), Vector2(i * r * 0.22, r * 0.6), dark, 1.2)
+        c.draw_line(o + Vector2(i * r * 0.22, r * 0.4), o + Vector2(i * r * 0.22, r * 0.6), dark, 1.2)
 
 
 static func _bat(c: CanvasItem, r: float) -> void:
