@@ -96,7 +96,7 @@ func _process(_delta: float) -> void:
         wave_active = false
         _set_cursing(false)
         for t in towers_root.get_children():
-            (t as Tower).upgrade()  # towers get +5% damage after every wave
+            (t as Tower).upgrade()  # towers get +LEVEL_BONUS damage after every wave
         GameManager.wave_cleared()
         if not GameManager.is_game_over:
             _apply_reinforcements(GameManager.waves_sent)

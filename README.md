@@ -23,7 +23,7 @@
 ## Rules
 - Souls: start 150 per level. Wave income = 40 + for each unit that reached the base: 50% of its cost + 5 per base damage. A killed unit refunds ~10% of its cost.
 - Combo: units reaching the base within 2 s of each other chain a combo; every unit after the first pays +5 souls.
-- After every wave all towers level up: +5% of base damage per level (linear). Scripted reinforcements add towers on set waves; new towers join at the current tower level.
+- After every wave all towers level up: +8% of base damage per level (linear). Scripted reinforcements add towers on set waves; new towers join at the current tower level.
 - Victory: base HP 0. Defeat: last wave ended with the base alive, or soft defeat (no wave running, empty queue, too few souls for any unit).
 
 ## Levels
@@ -33,7 +33,7 @@
 | 2 | Desert Fort | 2 | 6 | 45 | + Necromancer | Frost tower, unit upgrades, Shield |
 | 3 | Castle Gate | 3 | 7 | 60 | all | three lanes, Curse |
 
-Balance knobs: `GameManager.gd` (souls, combo, spells), `Unit.TYPES`, `Tower.TYPES`, `Levels.gd` (waves, base HP, maps).
+Balance knobs: `GameManager.gd` (souls, combo, spells), `Unit.TYPES`, `Tower.TYPES`, `Tower.DIFFICULTY_MULT` (global tower damage multiplier), `Levels.gd` (waves, base HP, maps).
 
 ## Layout
 - `scripts/Levels.gd` - all level data: lanes, towers, reinforcements, waves, base HP, units, theme

@@ -3,19 +3,22 @@ extends Node2D
 ## Defensive tower. Targets the unit in range that is closest to the base.
 
 const TYPES := {
-	"gunner": {"name": "Gunner", "range": 170.0, "damage": 10.0, "speed": 1.0,
+	"gunner": {"name": "Gunner", "range": 170.0, "damage": 13.0, "speed": 1.0,
 		"air": false, "ground": true, "color": Color(0.85, 0.35, 0.35)},
-	"cannon": {"name": "Cannon", "range": 185.0, "damage": 30.0, "speed": 0.5,
+	"cannon": {"name": "Cannon", "range": 185.0, "damage": 38.0, "speed": 0.5,
 		"air": true, "ground": true, "color": Color(0.95, 0.6, 0.25)},
-	"flak": {"name": "Flak", "range": 170.0, "damage": 7.0, "speed": 2.0,
+	"flak": {"name": "Flak", "range": 170.0, "damage": 9.0, "speed": 2.0,
 		"air": true, "ground": false, "color": Color(0.35, 0.6, 0.95)},
-	"frost": {"name": "Frost", "range": 150.0, "damage": 3.0, "speed": 1.0,
+	"frost": {"name": "Frost", "range": 150.0, "damage": 4.0, "speed": 1.0,
 		"air": true, "ground": true, "color": Color(0.7, 0.95, 1.0),
 		"slow": 0.4, "slow_time": 1.5},
 }
 
-## Damage bonus per level-up, linear: level N deals base * (1 + 0.05 * (N - 1)).
-const LEVEL_BONUS: float = 0.05
+## Damage bonus per level-up, linear: level N deals base * (1 + LEVEL_BONUS * (N - 1)).
+const LEVEL_BONUS: float = 0.08
+
+## Global difficulty knob: multiplies every tower's damage. 1.0 = normal, 1.2 = 20% harder.
+const DIFFICULTY_MULT: float = 1.0
 
 var tower_type: String = "gunner"
 var tower_name: String = "Gunner"
@@ -126,7 +129,7 @@ func curse(duration: float) -> void:
 
 func set_level(new_level: int) -> void:
 	level = max(1, new_level)
-	damage = base_damage * (1.0 + LEVEL_BONUS * (level - 1))
+	damage = base_damage * DIFFICULTY_MULT * (1.0 + LEVEL_BONUS * (level - 1))
 	_update_tooltip()
 	queue_redraw()
 
