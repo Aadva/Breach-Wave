@@ -78,7 +78,6 @@ func _ready() -> void:
     GameManager.base_hp_changed.connect(_on_base_hp_changed)
     GameManager.game_over.connect(_on_game_over)
     GameManager.wave_report.connect(_on_wave_report)
-    GameManager.combo.connect(_on_combo)
 
     _select_lane(lane_keys[0])
     _on_base_hp_changed(GameManager.current_base_hp)
@@ -347,9 +346,15 @@ func _build_ui() -> void:
         unit_buttons[type] = b
 
         var cost := _make_label(str(d["cost"]), Vector2(x, 71), 14, Color.WHITE, TEXT_OUTLINE)
-        cost.size = Vector2(48, 18)
-        cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        # Price + small soul icon, centred together under the tile
+        cost.size = Vector2(28, 18)
+        cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
         ui.add_child(cost)
+        var cost_soul := SoulIcon.new()
+        cost_soul.position = Vector2(x + 29, 72)
+        cost_soul.size = Vector2(13, 15)
+        cost_soul.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        ui.add_child(cost_soul)
 
         if has_upgrades:
             var up := _make_button("", Vector2(x - 4, 92), Vector2(56, 22), ui)
@@ -663,28 +668,12 @@ func _on_wave_started() -> void:
     _refresh_ui()
 
 
-func _on_wave_report(income: int, reached: int, combo_souls: int) -> void:
-    report_label.text = "+%d souls (%d reached base%s)" % [
-        income, reached, ", combo +%d" % combo_souls if combo_souls > 0 else ""]
+func _on_wave_report(income: int, reached: int) -> void:
+    report_label.text = "+%d souls (%d reached base)" % [income, reached]
     report_label.modulate.a = 1.0
     var tw := create_tween()
     tw.tween_interval(2.5)
     tw.tween_property(report_label, "modulate:a", 0.0, 1.0)
-
-
-func _on_combo(count: int, bonus: int) -> void:
-    Sfx.play("combo")
-    var l := _make_label("Combo x%d!  +%d" % [count, bonus], lvl["castle"] + Vector2(-70, -80), 18,
-        Color(1, 0.85, 0.2), Color.BLACK)
-    l.size = Vector2(140, 24)
-    l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    l.z_index = 5
-    add_child(l)
-    var tw := create_tween()
-    tw.set_parallel(true)
-    tw.tween_property(l, "position:y", l.position.y - 30.0, 0.9)
-    tw.tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.3)
-    tw.chain().tween_callback(l.queue_free)
 
 
 func _on_game_over(won: bool) -> void:

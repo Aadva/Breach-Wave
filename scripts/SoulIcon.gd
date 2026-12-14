@@ -13,4 +13,4 @@ func _draw() -> void:
     draw_circle(ctr, r, col)
     draw_circle(ctr + Vector2(-r * 0.4, -r * 0.05), r * 0.14, dark)
     draw_circle(ctr + Vector2(r * 0.4, -r * 0.05), r * 0.14, dark)
-    draw_arc(ctr + Vector2(0, r * 0.65), r * 0.28, PI * 1.1, PI * 1.9, 8, dark, 2.0)
+    draw_arc(ctr + Vector2(0, r * 0.65), r * 0.28, PI * 1.1, PI * 1.9, 8, dark, clampf(r * 0.1, 1.0, 2.0))

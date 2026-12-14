@@ -6,9 +6,8 @@ signal gold_changed(new_gold: int)
 signal base_hp_changed(new_hp: int)
 signal wave_changed(wave: int)
 signal game_over(won: bool)
-signal wave_report(income: int, reached: int, combo_souls: int)  # after a cleared wave pays out
+signal wave_report(income: int, reached: int)  # after a cleared wave pays out
 signal upgrades_changed
-signal combo(count: int, bonus: int)            # several units reached the base in quick succession
 signal spells_changed
 
 const SAVE_PATH := "user://breach_wave.cfg"
@@ -20,10 +19,6 @@ var total_waves: int = 5
 var wave_base_income: int = 40   # flat souls after each cleared wave
 var reach_refund: float = 0.5    # share of a unit's cost refunded when it reaches the base
 var damage_bonus: int = 5        # souls per point of base damage dealt
-# Combo: units reaching the base within COMBO_WINDOW seconds of each other chain a combo;
-# every unit after the first in a chain pays COMBO_BONUS extra souls.
-const COMBO_WINDOW: float = 2.0
-const COMBO_BONUS: int = 5
 
 # Spells, cast during a wave. "level" = first level index where the spell is available.
 const SPELLS := {
@@ -58,9 +53,6 @@ var game_time: float = 0.0       # scaled seconds since level start
 
 var _wave_earned: int = 0        # performance souls accumulated during the current wave
 var _wave_reached: int = 0       # units that reached the base during the current wave
-var _wave_combo: int = 0         # combo souls earned during the current wave
-var _combo_count: int = 0
-var _last_reach: float = -100.0
 
 
 func _ready() -> void:
@@ -103,9 +95,6 @@ func reset_game() -> void:
     game_time = 0.0
     _wave_earned = 0
     _wave_reached = 0
-    _wave_combo = 0
-    _combo_count = 0
-    _last_reach = -100.0
     gold_changed.emit(current_gold)
     base_hp_changed.emit(current_base_hp)
     wave_changed.emit(waves_sent)
@@ -193,14 +182,6 @@ func unit_reached_base(unit_cost: int, dmg: int) -> void:
         return
     _wave_earned += int(unit_cost * reach_refund) + dmg * damage_bonus
     _wave_reached += 1
-    if game_time - _last_reach <= COMBO_WINDOW:
-        _combo_count += 1
-        _wave_earned += COMBO_BONUS
-        _wave_combo += COMBO_BONUS
-        combo.emit(_combo_count, COMBO_BONUS)
-    else:
-        _combo_count = 1
-    _last_reach = game_time
     damage_base(dmg)
 
 
@@ -208,7 +189,6 @@ func wave_sent() -> void:
     waves_sent += 1
     _wave_earned = 0
     _wave_reached = 0
-    _wave_combo = 0
     wave_changed.emit(waves_sent)
 
 
@@ -226,10 +206,9 @@ func wave_cleared() -> void:
     else:
         var income := wave_base_income + _wave_earned
         add_gold(income)
-        wave_report.emit(income, _wave_reached, _wave_combo)
+        wave_report.emit(income, _wave_reached)
     _wave_earned = 0
     _wave_reached = 0
-    _wave_combo = 0
 
 
 ## Soft defeat: no wave running, nothing queued and too few souls to buy any unit.

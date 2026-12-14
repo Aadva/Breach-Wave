@@ -4,19 +4,19 @@ extends PathFollow2D
 
 const TYPES := {
     # "reward" = souls when the unit dies (~10% of cost); reaching the base pays more (see GameManager)
-    "skeleton": {"name": "Skeleton", "cost": 10, "hp": 60.0, "speed": 150.0,
+    "skeleton": {"name": "Skeleton", "cost": 10, "hp": 60.0, "speed": 90.0,
         "flying": false, "reward": 1, "base_damage": 1, "radius": 9.0, "icon_radius": 15.0,
         "desc": "Cheap and fast, good for swarming"},
     # Squad: buying it spawns "count" units of type "spawn" in a tight group.
-    "horde": {"name": "Skeleton Horde", "cost": 40, "squad": "minion", "count": 5, "icon_radius": 9.0,
+    "horde": {"name": "Skeleton Horde", "cost": 45, "squad": "minion", "count": 5, "icon_radius": 9.0,
         "desc": "5 small skeletons (30 HP each), a swarm towers can't kill fast enough"},
-    "minion": {"name": "Small Skeleton", "cost": 8, "hp": 30.0, "speed": 150.0,
+    "minion": {"name": "Small Skeleton", "cost": 8, "hp": 30.0, "speed": 90.0,
         "flying": false, "reward": 1, "base_damage": 1, "radius": 7.0, "icon_radius": 10.0,
         "desc": "Part of a Skeleton Horde"},
-    "bat": {"name": "Bat", "cost": 20, "hp": 68.0, "speed": 120.0,
+    "bat": {"name": "Bat", "cost": 20, "hp": 68.0, "speed": 84.0,
         "flying": true, "reward": 2, "base_damage": 2, "radius": 10.0, "icon_radius": 12.0,
         "desc": "Flying: ignored by ground-only towers"},
-    "slime": {"name": "Slime", "cost": 45, "hp": 315.0, "speed": 80.0,
+    "slime": {"name": "Slime", "cost": 45, "hp": 315.0, "speed": 56.0,
         "flying": false, "reward": 4, "base_damage": 3, "radius": 14.0, "icon_radius": 13.0},
 }
 

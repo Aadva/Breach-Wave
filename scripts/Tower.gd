@@ -3,13 +3,13 @@ extends Node2D
 ## Defensive tower. Targets the unit in range that is closest to the base.
 
 const TYPES := {
-	"gunner": {"name": "Gunner", "range": 170.0, "damage": 13.0, "speed": 1.0,
+	"gunner": {"name": "Gunner", "range": 170.0, "damage": 16.25, "speed": 1.0,
 		"air": false, "ground": true, "color": Color(0.85, 0.35, 0.35)},
-	"cannon": {"name": "Cannon", "range": 185.0, "damage": 38.0, "speed": 0.5,
+	"cannon": {"name": "Cannon", "range": 185.0, "damage": 53.2, "speed": 0.5,
 		"air": true, "ground": true, "color": Color(0.95, 0.6, 0.25)},
-	"flak": {"name": "Flak", "range": 170.0, "damage": 9.0, "speed": 2.0,
+	"flak": {"name": "Flak", "range": 170.0, "damage": 11.25, "speed": 2.0,
 		"air": true, "ground": false, "color": Color(0.35, 0.6, 0.95)},
-	"frost": {"name": "Frost", "range": 150.0, "damage": 4.0, "speed": 1.0,
+	"frost": {"name": "Frost", "range": 150.0, "damage": 8.0, "speed": 1.0,
 		"air": true, "ground": true, "color": Color(0.7, 0.95, 1.0),
 		"slow": 0.4, "slow_time": 1.5},
 }

@@ -30,7 +30,6 @@ func _ready() -> void:
     _add("buy", _tone(0.06, 700.0, 1000.0, 0.0, "sine"), -12.0)
     _add("upgrade", _arpeggio([523.0, 659.0, 784.0], 0.07), -10.0)
     _add("spell", _tone(0.35, 300.0, 1200.0, 0.25, "noise"), -8.0)
-    _add("combo", _arpeggio([784.0, 988.0], 0.06), -10.0)
     _add("send", _arpeggio([262.0, 330.0, 392.0], 0.1), -8.0)
     _add("reinforce", _arpeggio([392.0, 311.0, 262.0], 0.12), -8.0)
     _add("victory", _arpeggio([523.0, 659.0, 784.0, 1047.0], 0.16), -6.0)
