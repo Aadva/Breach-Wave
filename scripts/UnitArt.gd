@@ -15,28 +15,6 @@ static func paint(c: CanvasItem, type: String, r: float) -> void:
             _bat(c, r)
         "slime":
             _slime(c, r)
-        "necromancer":
-            _necromancer(c, r)
-
-
-static func _necromancer(c: CanvasItem, r: float) -> void:
-    var robe := Color(0.38, 0.2, 0.52)
-    var edge := Color(0.16, 0.07, 0.24)
-    # staff with a glowing green orb
-    c.draw_line(Vector2(r * 0.85, -r * 0.9), Vector2(r * 0.85, r * 1.0), Color(0.45, 0.3, 0.15), 2.0)
-    c.draw_circle(Vector2(r * 0.85, -r * 1.0), r * 0.28, Color(0.45, 1.0, 0.5))
-    # hooded robe
-    var body := PackedVector2Array([
-        Vector2(0, -r * 1.05), Vector2(r * 0.7, -r * 0.2), Vector2(r * 0.8, r * 0.95),
-        Vector2(-r * 0.8, r * 0.95), Vector2(-r * 0.7, -r * 0.2)])
-    c.draw_colored_polygon(body, robe)
-    var outline := body.duplicate()
-    outline.append(body[0])
-    c.draw_polyline(outline, edge, 1.5)
-    # dark face with green eyes
-    c.draw_circle(Vector2(0, -r * 0.25), r * 0.38, Color(0.06, 0.04, 0.08))
-    c.draw_circle(Vector2(-r * 0.15, -r * 0.28), r * 0.09, Color(0.5, 1.0, 0.55))
-    c.draw_circle(Vector2(r * 0.15, -r * 0.28), r * 0.09, Color(0.5, 1.0, 0.55))
 
 
 static func _skeleton(c: CanvasItem, r: float, o: Vector2 = Vector2.ZERO) -> void:

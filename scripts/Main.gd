@@ -360,6 +360,13 @@ func _build_ui() -> void:
     # Instruction text, scout intel and wave report at the top of the screen
     var top_x := 100.0 + bar_w + 16.0
     var top_w := VIEW_W - top_x - 12.0
+    # Dark backdrop so the text stays readable on any map
+    var top_bg := Panel.new()
+    top_bg.position = Vector2(top_x - 6, 6)
+    top_bg.size = Vector2(top_w + 12, 54)
+    top_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    top_bg.add_theme_stylebox_override("panel", _flat_style(Color(0, 0, 0, 0.6), 6))
+    ui.add_child(top_bg)
     var hint := _make_label(lvl["hint"], Vector2(top_x, 10), 16, Color.WHITE, Color(0.05, 0.1, 0.03))
     hint.size = Vector2(top_w, 26)
     hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -376,6 +383,14 @@ func _build_ui() -> void:
     report_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     report_label.modulate.a = 0.0
     ui.add_child(report_label)
+    # Its own backdrop, drawn behind the text and fading together with it
+    var report_bg := Panel.new()
+    report_bg.position = Vector2(-6, 4)
+    report_bg.size = Vector2(top_w + 12, 54)
+    report_bg.show_behind_parent = true
+    report_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    report_bg.add_theme_stylebox_override("panel", _flat_style(Color(0, 0, 0, 0.6), 6))
+    report_label.add_child(report_bg)
 
     # Bottom control panel: Send / Clear | wave + queue | lanes | spells | Levels
     var bottom := ColorRect.new()
@@ -401,6 +416,20 @@ func _build_ui() -> void:
     ui.add_child(queue_label)
 
     var px := 420.0
+    # Explain what the lane buttons do: they set the lane for the units bought next
+    var lanes_w := lane_keys.size() * 68.0 - 4.0
+    var lane_info := _make_label("Lane for units you buy", Vector2(px, 556), 12, Color(1, 0.88, 0.35))
+    lane_info.size = Vector2(lanes_w, 20)
+    lane_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    lane_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    lane_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var lane_info_bg := Panel.new()
+    lane_info_bg.size = lane_info.size
+    lane_info_bg.show_behind_parent = true
+    lane_info_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    lane_info_bg.add_theme_stylebox_override("panel", _flat_style(Color(0, 0, 0, 0.6), 4))
+    lane_info.add_child(lane_info_bg)
+    ui.add_child(lane_info)
     var group := ButtonGroup.new()
     for i in lane_keys.size():
         var lane: String = lane_keys[i]
@@ -408,7 +437,9 @@ func _build_ui() -> void:
         lb.add_theme_font_size_override("font_size", 13)
         lb.toggle_mode = true
         lb.button_group = group
-        lb.tooltip_text = "New units go down the %s lane (key %d)" % [Levels.LANE_NAMES[lane], i + 1]
+        lb.tooltip_text = ("Units you buy from now on walk the %s lane (key %d).\n" +
+            "Units already in the queue keep the lane they were bought for;\n" +
+            "the letter in brackets in the queue shows it.") % [Levels.LANE_NAMES[lane], i + 1]
         _style_button(lb, Color(0.45, 0.22, 0.08))
         lb.add_theme_stylebox_override("pressed", _tile_style(Color(0.95, 0.75, 0.3)))
         lb.add_theme_color_override("font_pressed_color", Color(0.15, 0.08, 0.02))
@@ -526,12 +557,13 @@ func _refresh_ui(_arg = null) -> void:
 func _unit_tooltip(type: String) -> String:
     var d: Dictionary = Unit.TYPES[type]
     var mult := GameManager.hp_multiplier(type)
+    var desc: String = ("\n" + d["desc"]) if d.has("desc") else ""
     if d.has("squad"):
         var m: Dictionary = Unit.TYPES[d["squad"]]
-        return "%s | %d souls | %dx (HP %d, Speed %d, Base dmg %d)\n%s" % [
-            d["name"], d["cost"], d["count"], roundi(m["hp"] * mult), m["speed"], m["base_damage"], d["desc"]]
-    return "%s | %d souls | HP %d | Speed %d | Base dmg %d\n%s" % [
-        d["name"], d["cost"], roundi(d["hp"] * mult), d["speed"], d["base_damage"], d["desc"]]
+        return "%s | %d souls | %dx (HP %d, Speed %d, Base dmg %d)%s" % [
+            d["name"], d["cost"], d["count"], roundi(m["hp"] * mult), m["speed"], m["base_damage"], desc]
+    return "%s | %d souls | HP %d | Speed %d | Base dmg %d%s" % [
+        d["name"], d["cost"], roundi(d["hp"] * mult), d["speed"], d["base_damage"], desc]
 
 
 func _refresh_spells() -> void:

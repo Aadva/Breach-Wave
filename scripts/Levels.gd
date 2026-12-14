@@ -56,9 +56,9 @@ static func all() -> Array[Dictionary]:
             "theme": "desert",
             "waves": 6,
             "base_hp": 45,
-            "units": ["skeleton", "horde", "bat", "slime", "necromancer"],
+            "units": ["skeleton", "horde", "bat", "slime"],
             "upgrades": true,
-            "hint": "New: Necromancers heal, Frost towers slow, Dark Shield spell.",
+            "hint": "New: Frost towers slow, unit upgrades, Dark Shield spell.",
             "lanes": {
                 # North: one long straight
                 "north": [Vector2(-20, 180), Vector2(880, 180), Vector2(880, 345), Vector2(1095, 345)],
@@ -86,7 +86,7 @@ static func all() -> Array[Dictionary]:
             "theme": "castle",
             "waves": 7,
             "base_hp": 60,
-            "units": ["skeleton", "horde", "bat", "slime", "necromancer"],
+            "units": ["skeleton", "horde", "bat", "slime"],
             "upgrades": true,
             "hint": "Three lanes! New spell Curse: cast it, then click a tower.",
             "lanes": {

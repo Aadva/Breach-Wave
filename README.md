@@ -30,7 +30,7 @@
 | # | Name | Lanes | Waves | Base HP | Units | New |
 |---|------|-------|-------|---------|-------|-----|
 | 1 | Forest Outpost | 2 | 5 | 30 | Skeleton, Horde, Bat, Slime | lanes, Rage |
-| 2 | Desert Fort | 2 | 6 | 45 | + Necromancer | Frost tower, unit upgrades, Shield |
+| 2 | Desert Fort | 2 | 6 | 45 | same | Frost tower, unit upgrades, Shield |
 | 3 | Castle Gate | 3 | 7 | 60 | all | three lanes, Curse |
 
 Balance knobs: `GameManager.gd` (souls, combo, spells), `Unit.TYPES`, `Tower.TYPES`, `Tower.DIFFICULTY_MULT` (global tower damage multiplier), `Levels.gd` (waves, base HP, maps).
@@ -39,7 +39,7 @@ Balance knobs: `GameManager.gd` (souls, combo, spells), `Unit.TYPES`, `Tower.TYP
 - `scripts/Levels.gd` - all level data: lanes, towers, reinforcements, waves, base HP, units, theme
 - `scripts/GameManager.gd` - autoload: current level, souls, base HP, waves, unit upgrades, win/lose, save file
 - `scripts/Sfx.gd` - autoload: placeholder sound effects synthesized in code (`Sfx.play("death")`)
-- `scripts/Unit.gd` - PathFollow2D unit; stats in `Unit.TYPES`; Necromancer healing, Frost slow
+- `scripts/Unit.gd` - PathFollow2D unit; stats in `Unit.TYPES`; Frost slow
 - `scripts/Tower.gd` - tower stats in `Tower.TYPES`; targets the unit closest to the base
 - `scripts/WaveSpawner.gd` - queue (type + lane) and spawning, squads
 - `scripts/Main.gd` - builds the level from `Levels.gd`, UI, level select, wave loop, reinforcements

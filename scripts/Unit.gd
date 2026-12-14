@@ -13,16 +13,11 @@ const TYPES := {
     "minion": {"name": "Small Skeleton", "cost": 8, "hp": 30.0, "speed": 150.0,
         "flying": false, "reward": 1, "base_damage": 1, "radius": 7.0, "icon_radius": 10.0,
         "desc": "Part of a Skeleton Horde"},
-    "bat": {"name": "Bat", "cost": 20, "hp": 80.0, "speed": 120.0,
+    "bat": {"name": "Bat", "cost": 20, "hp": 68.0, "speed": 120.0,
         "flying": true, "reward": 2, "base_damage": 2, "radius": 10.0, "icon_radius": 12.0,
         "desc": "Flying: ignored by ground-only towers"},
-    "slime": {"name": "Slime", "cost": 45, "hp": 350.0, "speed": 80.0,
-        "flying": false, "reward": 4, "base_damage": 3, "radius": 14.0, "icon_radius": 13.0,
-        "desc": "Slow tank, absorbs fire in front of the wave"},
-    "necromancer": {"name": "Necromancer", "cost": 35, "hp": 90.0, "speed": 100.0,
-        "flying": false, "reward": 3, "base_damage": 1, "radius": 11.0, "icon_radius": 14.0,
-        "heal_rate": 10.0, "heal_radius": 80.0,
-        "desc": "Heals ground and air allies within 80 px for 10 HP/s"},
+    "slime": {"name": "Slime", "cost": 45, "hp": 315.0, "speed": 80.0,
+        "flying": false, "reward": 4, "base_damage": 3, "radius": 14.0, "icon_radius": 13.0},
 }
 
 var unit_type: String = "skeleton"
@@ -35,8 +30,6 @@ var cost: int = 10
 var gold_reward: int = 1
 var base_damage: int = 1
 var radius: float = 9.0
-var heal_rate: float = 0.0
-var heal_radius: float = 0.0
 
 var slow_amount: float = 0.0     # 0.4 = 40% slower
 var slow_time: float = 0.0       # seconds of slow left
@@ -57,8 +50,6 @@ func setup(type: String, hp_mult: float = 1.0) -> void:
     gold_reward = d["reward"]
     base_damage = d["base_damage"]
     radius = d["radius"]
-    heal_rate = d.get("heal_rate", 0.0)
-    heal_radius = d.get("heal_radius", 0.0)
     current_hp = max_hp
 
 
@@ -95,26 +86,8 @@ func _process(delta: float) -> void:
             slow_amount = 0.0
             queue_redraw()
     progress += spd * delta
-    if heal_rate > 0.0:
-        _heal_allies(delta)
     if progress_ratio >= 1.0:
         reach_base()
-
-
-func _heal_allies(delta: float) -> void:
-    for node in get_tree().get_nodes_in_group("units"):
-        var u := node as Unit
-        if u == null or u == self or u._done:
-            continue
-        if global_position.distance_to(u.global_position) <= heal_radius:
-            u.heal(heal_rate * delta)
-
-
-func heal(amount: float) -> void:
-    if _done or current_hp >= max_hp:
-        return
-    current_hp = min(max_hp, current_hp + amount)
-    queue_redraw()
 
 
 func apply_slow(amount: float, duration: float) -> void:
@@ -157,9 +130,6 @@ func reach_base() -> void:
 
 
 func _draw() -> void:
-    if heal_rate > 0.0:
-        draw_circle(Vector2.ZERO, heal_radius, Color(0.4, 1.0, 0.5, 0.07))
-        draw_arc(Vector2.ZERO, heal_radius, 0.0, TAU, 40, Color(0.4, 1.0, 0.5, 0.25), 1.0)
     if _fx_state & 1:
         draw_circle(Vector2.ZERO, radius + 5.0, Color(1.0, 0.35, 0.1, 0.35))
     UnitArt.paint(self, unit_type, radius)
