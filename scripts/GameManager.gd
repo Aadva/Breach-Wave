@@ -17,7 +17,9 @@ var base_max_hp: int = 20
 var total_waves: int = 5
 # Wave income = base + performance bonus, so sending tiny "stall" waves doesn't pay.
 var wave_base_income: int = 40   # flat souls after each cleared wave
-var wave_income_mult: float = 1.07  # multiplies the whole wave payout (base + performance bonus)
+# Wave payout (base + performance bonus) grows linearly: wave N pays x (1 + WAVE_INCOME_GROWTH * N),
+# so wave 1 = +7%, wave 2 = +14%, ...
+const WAVE_INCOME_GROWTH: float = 0.07
 var reach_refund: float = 0.5    # share of a unit's cost refunded when it reaches the base
 var damage_bonus: int = 5        # souls per point of base damage dealt
 
@@ -205,7 +207,7 @@ func wave_cleared() -> void:
         defeat_reason = "the base survived all waves."
         _end(false)  # Out of waves and the base still stands
     else:
-        var income := roundi((wave_base_income + _wave_earned) * wave_income_mult)
+        var income := roundi((wave_base_income + _wave_earned) * (1.0 + WAVE_INCOME_GROWTH * waves_sent))
         add_gold(income)
         wave_report.emit(income, _wave_reached)
     _wave_earned = 0
