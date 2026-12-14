@@ -12,11 +12,12 @@ signal spells_changed
 
 const SAVE_PATH := "user://breach_wave.cfg"
 
-var starting_gold: int = 150
+var starting_gold: int = 180
 var base_max_hp: int = 20
 var total_waves: int = 5
 # Wave income = base + performance bonus, so sending tiny "stall" waves doesn't pay.
 var wave_base_income: int = 40   # flat souls after each cleared wave
+var wave_income_mult: float = 1.07  # multiplies the whole wave payout (base + performance bonus)
 var reach_refund: float = 0.5    # share of a unit's cost refunded when it reaches the base
 var damage_bonus: int = 5        # souls per point of base damage dealt
 
@@ -204,7 +205,7 @@ func wave_cleared() -> void:
         defeat_reason = "the base survived all waves."
         _end(false)  # Out of waves and the base still stands
     else:
-        var income := wave_base_income + _wave_earned
+        var income := roundi((wave_base_income + _wave_earned) * wave_income_mult)
         add_gold(income)
         wave_report.emit(income, _wave_reached)
     _wave_earned = 0

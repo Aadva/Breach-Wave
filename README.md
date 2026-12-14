@@ -21,7 +21,7 @@
 - **Levels** opens level select. Unlocked levels are saved (`user://breach_wave.cfg`). In debug builds (F5 from the editor) all levels are open.
 
 ## Rules
-- Souls: start 150 per level. Wave income = 40 + for each unit that reached the base: 50% of its cost + 5 per base damage. A killed unit refunds ~10% of its cost.
+- Souls: start 180 per level. Wave income = (40 + for each unit that reached the base: 50% of its cost + 5 per base damage) x 1.07. A killed unit refunds ~10% of its cost.
 - After every wave all towers level up: +8% of base damage per level (linear). Scripted reinforcements add towers on set waves; new towers join at the current tower level.
 - Victory: base HP 0. Defeat: last wave ended with the base alive, or soft defeat (no wave running, empty queue, too few souls for any unit).
 
@@ -48,4 +48,4 @@ Balance knobs: `GameManager.gd` (souls, spells), `Unit.TYPES`, `Tower.TYPES`, `T
 ## Not done yet
 - Export presets for Windows / Linux builds (Project -> Export in the editor).
 - Real sound files instead of the synthesized placeholders.
-- Balancing pass. Changed from the GDD: start souls 150, wave income 40, base HP 30/45/60, lanes on every level, Skeleton Horde, spells - the GDD should be updated.
+- Balancing pass. Changed from the GDD: start souls 180, wave income 40 x 1.07, base HP 30/45/60, lanes on every level, Skeleton Horde, spells - the GDD should be updated.
